@@ -2,7 +2,8 @@ name: Aktualizacja pogody
 
 on:
   schedule:
-    - cron: "41 * * * *"
+    # trzy próby na godzinę, bo GitHub czasem pomija albo opóźnia starty; generuj.py pomija próbę, gdy dane są świeże
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
 
 permissions:
