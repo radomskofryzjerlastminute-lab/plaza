@@ -34,3 +34,5 @@ footer{background:#0c3b4b;color:#fff;padding:24px 18px;font-size:14px}footer p{m
 .tydz i{font-style:normal;white-space:nowrap;margin-right:10px}
 @media(max-width:620px){.tydz li{grid-template-columns:minmax(0,1fr) 40px 84px;row-gap:2px}.tydz span:last-child{grid-column:1/-1}}
 @media(max-width:380px){.cztery b{font-size:23px}}
+
+footer .dane{max-width:944px;margin:0 auto 4px}footer .dane summary{font-weight:500;padding:12px 0}footer a{color:inherit}

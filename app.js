@@ -85,7 +85,7 @@
     var kf = function (n, w, o) { return "<div><h3>" + n + "</h3><b>" + w + "</b><span>" + o + "</span></div>"; };
     $("teraz").innerHTML = '<h2>Teraz</h2><div class="cztery">' + kf("Wiatr", km(x[WI]) + " km/h", kier(x[KI]) + (x[PO] ? ", porywy do " + km(x[PO]) + " km/h" : "")) +
       kf("Fale", x[FA] === null ? "–" : l1(x[FA]) + " m", x[FA] === null ? "brak danych" : fale(x[FA]) + " na otwartym morzu") + kf("Woda", x[WO] === null ? "–" : st(x[WO]) + "C", x[WO] === null ? "brak danych" : "przy powierzchni") +
-      kf("Zachód słońca", godz(s[1]), "wschód o " + godz(s[0])) + '</div><p class="cicho pod">' + (swiezy ? "Temperatura powietrza " + l1(P.temp) + "°C zmierzona w Ustce o " + godz(P.t) + " (IMGW-PIB). Pozostałe wartości to prognoza." : "Wartości z prognozy.") + (x[OD] !== null && tt - x[OD] >= 2 ? " Odczuwalna około " + st(x[OD]) + "C." : "") + "</p>";
+      kf("Zachód słońca", godz(s[1]), "wschód o " + godz(s[0])) + '</div><p class="cicho pod">' + (swiezy ? "Temperatura powietrza " + l1(P.temp) + "°C zmierzona w Ustce o " + godz(P.t) + ". Pozostałe wartości to prognoza." : "Wartości z prognozy.") + (x[OD] !== null && tt - x[OD] >= 2 ? " Odczuwalna około " + st(x[OD]) + "C." : "") + "</p>";
     var O = D.ostrz, lk = '<a target="_blank" rel="noopener" href="https://meteo.imgw.pl/">Aktualne ostrzeżenia IMGW</a>', cz = function (z) { return new Date(z.replace(" ", "T") + "Z").getTime() / 1000 - 3600 * przes(z); };
     var akt = O && O.filter(function (o) { return cz(o.do) > t; }), h = "<h2>Ostrzeżenia</h2>";
     if (!O || wiek > 4) h += '<p class="uw">Nie mamy teraz aktualnych ostrzeżeń. Sprawdź je u źródła.</p>';
