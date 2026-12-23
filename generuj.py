@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Pobiera pogodę i stan morza dla Ustki i zapisuje pogoda.json. GitHub uruchamia to co godzinę.
+"""Pobiera pogodę i stan morza dla Ustki i zapisuje pogoda.json. GitHub próbuje 3 razy na godzinę.
 Prognoza: MET Norway (CC BY 4.0). Pomiar i ostrzeżenia: IMGW-PIB.
 Bez prognozy: błąd i zostaje poprzedni plik. Bez IMGW: null, a aplikacja mówi o tym wprost."""
-import datetime as D, gzip, json, sys, urllib.request
+import datetime as D, gzip, json, os, sys, urllib.request
 UA = "plaza.naszlastminute.pl kontakt@naszlastminute.pl"   # wymagane przez MET Norway
 MET = "https://api.met.no/weatherapi/"
 IMGW = "https://danepubliczne.imgw.pl/api/data/"
@@ -46,12 +46,19 @@ def ostrzezenia(l):
         out.append({"n": o["nazwa_zdarzenia"], "s": int(o["stopien"]), "od": o["obowiazuje_od"], "do": o["obowiazuje_do"], "t": o.get("tresc") or ""})
     return sorted(out, key=lambda o: o["od"])
 
+def swieze():
+    """MET Norway prosi, by nie pobierać częściej niż co ok. 30 minut. Ręczne uruchomienie pobiera zawsze."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule": return False
+    try: return 0 <= D.datetime.now(D.timezone.utc).timestamp() - json.load(open("pogoda.json", encoding="utf-8"))["pobrano"] < 35 * 60
+    except Exception: return False
+
 def bezp(f, u):
     try: return f(pobierz(u))
     except Exception as e:
         print("Pominięto", u, repr(e), file=sys.stderr); return None
 
 if __name__ == "__main__":
+    if swieze(): print("Dane są świeże, pomijam."); sys.exit()
     p = prognoza(pobierz(MET + "locationforecast/2.0/complete?lat=54.588&lon=16.854&altitude=3"), pobierz(MET + "oceanforecast/2.0/complete?lat=54.60&lon=16.85"))
     d = {"pobrano": int(D.datetime.now(D.timezone.utc).timestamp()), "prog": p,
          "pomiar": bezp(pomiar, IMGW + "synop/id/12115"), "ostrz": bezp(ostrzezenia, IMGW + "warningsmeteo")}

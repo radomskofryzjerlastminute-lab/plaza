@@ -75,10 +75,36 @@
     return null;
   }
 
+  /* ---- zapas: gdy pogoda.json jest starszy niż 2 godziny, prognozę pobiera telefon prosto z MET Norway (bez IMGW) ---- */
+  var MET = "https://api.met.no/weatherapi/", Z = "plaza-zapas", trwa = false;
+  function prognoza(lad, morze) { // to samo co prognoza() w generuj.py
+    var w = {}, sek = function (x) { return Date.parse(x.time) / 1000; }, n0 = function (v) { return v === undefined ? null : v; };
+    morze.properties.timeseries.forEach(function (x) { w[sek(x)] = x.data.instant.details; });
+    var h = []; lad.properties.timeseries.forEach(function (x) {
+      var d = x.data, i = d.instant.details, n = d.next_1_hours || d.next_6_hours, m = w[sek(x)] || {}; if (!n) return;
+      var q = n.details || {}; h.push([sek(x), i.air_temperature, n0(i.apparent_air_temperature), i.wind_speed, n0(i.wind_speed_of_gust), Math.round(i.wind_from_direction), q.precipitation_amount || 0, d.next_1_hours ? 1 : 6, n.summary.symbol_code, n0(q.probability_of_precipitation), n0(m.sea_surface_wave_height), n0(m.sea_water_temperature)]);
+    });
+    if (h.length < 24 || h.slice(0, 24).filter(function (r) { return r[FA] !== null; }).length < 12) throw 0;
+    return { akt: lad.properties.meta.updated_at, h: h };
+  }
+  function uzyj(z) { if (!z || !z.prog || (D && z.t <= D.pobrano)) return false; if (!D) D = { pobrano: 0, pomiar: null, ostrz: null }; D.prog = z.prog; D.progT = z.t; rysuj(); return true; }
+  function zapas() {
+    var t = teraz(), z = null; if (D && t - D.pobrano < 7200) return Promise.resolve();
+    try { z = JSON.parse(localStorage.getItem(Z)); } catch (e) { }
+    try { uzyj(z); } catch (e) { z = null; }
+    if (trwa || (z && t < z.nast && t >= z.nast - 7200)) return Promise.resolve(); // najwyżej raz na 30 minut
+    trwa = true;
+    var zapisz = function (o) { try { localStorage.setItem(Z, JSON.stringify(o)); } catch (e) { } };
+    var we = function (u) { return fetch(MET + u, { credentials: "omit" }).then(function (r) { if (!r.ok) { zapisz({ t: z && z.t, prog: z && z.prog, nast: t + 1800 }); throw 0; } return r.json(); }); };
+    return Promise.all([we("locationforecast/2.0/complete?lat=54.588&lon=16.854&altitude=3"), we("oceanforecast/2.0/complete?lat=54.60&lon=16.85")]).then(function (a) {
+      var n = { t: t, nast: t + 1860, prog: prognoza(a[0], a[1]) }; zapisz(n); uzyj(n);
+    }).then(function () { trwa = false; }, function () { trwa = false; });
+  }
+
   function rysuj() {
     var t = teraz(), H = D.prog.h, i = 0; while (i < H.length - 1 && H[i + 1][T] <= t) i++;
-    var x = H[i], wiek = (t - D.pobrano) / 3600, s = slonce(t), jasno = t > s[0] && t < s[1], P = D.pomiar, swiezy = P && P.temp !== null && t - P.t < 3 * 3600 && t - P.t > -3600;
-    $("info").innerHTML = wiek > 4 ? '<p class="uw">Dane pobrano ' + fDz.format(D.pobrano * 1000) + " o " + godz(D.pobrano) + ". Mogą być nieaktualne.</p>" : "";
+    var x = H[i], wiek = (t - D.pobrano) / 3600, pt = D.progT || D.pobrano, s = slonce(t), jasno = t > s[0] && t < s[1], P = D.pomiar, swiezy = P && P.temp !== null && t - P.t < 3 * 3600 && t - P.t > -3600;
+    $("info").innerHTML = (t - pt) / 3600 > 4 ? '<p class="uw">Dane pobrano ' + fDz.format(pt * 1000) + " o " + godz(pt) + ". Mogą być nieaktualne.</p>" : "";
     $("data").textContent = "Ustka, " + fD.format(t * 1000);
     var tt = swiezy ? P.temp : x[TE];
     $("temp").textContent = st(tt); $("opis").textContent = cap(niebo(x[SY])) + ", " + wiatr(x[WI]) + (x[FA] !== null ? ", " + fale(x[FA]) : "") + "."; scena(x, jasno);
@@ -109,7 +135,7 @@
   function przes(z) { // czasy ostrzeżeń są w czasie polskim: ile godzin odjąć
     var u = new Date(z.replace(" ", "T") + "Z"); return Math.round((new Date(u.toLocaleString("en-US", { timeZone: "Europe/Warsaw" })) - new Date(u.toLocaleString("en-US", { timeZone: "UTC" }))) / 36e5);
   }
-  function wczytaj() { return fetch("pogoda.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { D = d; rysuj(); }); }
+  function wczytaj() { return fetch("pogoda.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (D && D.progT && D.progT > d.pobrano) { d.prog = D.prog; d.progT = D.progT; } D = d; rysuj(); }).then(zapas, function () { return zapas().then(function () { if (!D) throw 0; }); }); }
   wczytaj().catch(function () { if (!D) $("teraz").innerHTML = '<p class="uw">Nie udało się wczytać prognozy. Sprawdź internet i otwórz aplikację ponownie.</p>'; });
   var ost = Date.now();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - ost > 9e5) { ost = Date.now(); wczytaj().catch(function () { }); } });
