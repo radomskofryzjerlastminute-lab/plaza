@@ -117,3 +117,13 @@
   var rz = 0; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (D) rysuj(); }, 200); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () { });
 })();
+
+/* ---- film o spacerach: wczytuje się dopiero po naciśnięciu przycisku ---- */
+(function () {
+  var d = document.getElementById("film"), v = d.querySelector("video");
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-film]")) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); var p = v.play(); if (p) p.catch(function () { }); }
+    else if (e.target === d || e.target.id === "filmX") { if (d.close) d.close(); else { d.removeAttribute("open"); v.pause(); } }
+  });
+  d.addEventListener("close", function () { v.pause(); });
+})();

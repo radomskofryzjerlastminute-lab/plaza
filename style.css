@@ -36,3 +36,8 @@ footer{background:#0c3b4b;color:#fff;padding:24px 18px;font-size:14px}footer p{m
 @media(max-width:380px){.cztery b{font-size:23px}}
 
 footer .dane{max-width:944px;margin:0 auto 4px}footer .dane summary{font-weight:500;padding:12px 0}footer a{color:inherit}
+
+#film{border:0;padding:0;background:none;color:#fff;margin:auto;max-width:none;max-height:none;text-align:right}#film::backdrop{background:rgba(3,20,30,.88)}
+#film video{display:block;width:auto;height:auto;max-width:94vw;max-height:calc(100vh - 90px);border-radius:18px;background:#0c5a72}
+#filmX{font:700 16px/1.2 Poppins,system-ui,sans-serif;min-height:46px;margin-bottom:10px;padding:10px 18px;border:0;border-radius:14px;background:#ffc33d;color:#12323d;cursor:pointer}
+.filmB{font:700 16px/1.25 Poppins,system-ui,sans-serif;min-height:48px;margin-top:12px;padding:10px 20px;border:0;border-radius:14px;background:var(--a);color:var(--ain);cursor:pointer}

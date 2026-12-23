@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header id="hero">
@@ -37,6 +37,7 @@
       <div class="karta"><h3>Gdy ktoś potrzebuje pomocy</h3><p>Ratunek nad wodą: <a href="tel:601100100"><b>601 100 100</b></a><br>Numer alarmowy: <a href="tel:112"><b>112</b></a></p></div>
     </div>
   </section>
+  <section><h2>Chodź na spacer</h2><div class="karta"><p>Lepszy nastrój, zdrowsze serce, lepszy sen i czas z bliskimi. Zobacz krótki film, 30 sekund.</p><button type="button" class="filmB" data-film>▶ Zobacz film</button></div></section>
   <details><summary>Dodaj do ekranu telefonu</summary><p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p><p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>
 </main>
 <footer>
@@ -48,6 +49,7 @@
   </details>
   <p>Nasz Last Minute · kontakt@naszlastminute.pl</p>
 </footer>
-<script src="app.js?v=2"></script>
+<dialog id="film" aria-label="Film: spacer po plaży"><button type="button" id="filmX">Zamknij</button><video controls playsinline preload="none" width="1080" height="1920" poster="film-spacer.jpg" src="film-spacer.mp4"></video></dialog>
+<script src="app.js?v=3"></script>
 </body>
 </html>
