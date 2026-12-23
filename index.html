@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Plaża dziś – pogoda i morze w Ustce</title>
+<meta name="description" content="Czy warto iść dziś na plażę w Ustce? Wiatr, fale, temperatura wody, ostrzeżenia i najlepsza pora na spacer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c5a72">
+<link rel="canonical" href="https://plaza.naszlastminute.pl/">
+<meta property="og:title" content="Plaża dziś – Ustka">
+<meta property="og:description" content="Wiatr, fale, temperatura wody i najlepsza pora na spacer.">
+<meta property="og:image" content="https://plaza.naszlastminute.pl/ikona-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header id="hero">
+  <svg id="scena" aria-hidden="true"></svg>
+  <div class="sr"><h1>Plaża dziś</h1><p id="data">Ustka</p><p id="temp"></p><p id="opis"></p></div>
+</header>
+<main>
+  <noscript><p>Do działania potrzebny jest włączony JavaScript.</p></noscript>
+  <div id="info"></div>
+  <section id="teraz"><p>Wczytuję…</p></section>
+  <section id="ostrz" aria-live="polite"></section>
+  <section id="spacer"></section>
+  <section id="godziny"></section>
+  <section id="dni"></section>
+  <section>
+    <h2>Na plaży</h2>
+    <div class="dwie">
+      <div class="karta"><h3>Kąpieliska</h3><p id="sezon"></p><p>Jakość wody i komunikaty podaje <a target="_blank" rel="noopener" href="https://sk.gis.gov.pl/kapielisko/143">Serwis Kąpieliskowy Sanepidu</a>.</p></div>
+      <div class="karta"><h3>Wejścia bez barier</h3><p>Plaża zachodnia: przedłużenie ul. Kościelniaka. Plaża wschodnia: przy latarni morskiej i na wysokości Dajany.</p><p class="cicho">Według Urzędu Miasta w Ustce (2025). Część udogodnień działa tylko w sezonie.</p></div>
+      <div class="karta"><h3>Widok na żywo</h3><p>Kamery na plażę i kładkę pokazuje <a target="_blank" rel="noopener" href="https://visit.ustka.pl/odkrywaj-ustke/ustka-kamery-online/">strona turystyczna Ustki</a>.</p></div>
+      <div class="karta"><h3>Gdy ktoś potrzebuje pomocy</h3><p>Ratunek nad wodą: <a href="tel:601100100"><b>601 100 100</b></a><br>Numer alarmowy: <a href="tel:112"><b>112</b></a></p></div>
+    </div>
+  </section>
+  <details><summary>Dodaj do ekranu telefonu</summary><p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p><p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>
+</main>
+<footer>
+  <p>Aplikacja dla spacerowiczów i plażowiczów. Prognoza może się nie sprawdzić, a warunki przy brzegu bywają inne niż na otwartym morzu. Nie służy do planowania żeglugi, połowów ani oceny, czy kąpiel jest bezpieczna.</p>
+  <p>Prognoza pogody i morza: <a target="_blank" rel="noopener" href="https://www.met.no/en">MET Norway</a>, licencja <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dane przetworzone.</p>
+  <p>Pomiary i ostrzeżenia: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.</p>
+  <p>Nasz Last Minute · kontakt@naszlastminute.pl</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>

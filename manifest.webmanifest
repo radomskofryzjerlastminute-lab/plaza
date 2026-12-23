@@ -1,0 +1,2 @@
+{"name":"Plaża dziś – Ustka","short_name":"Plaża dziś","lang":"pl","start_url":"./","scope":"./","display":"standalone","background_color":"#0c5a72","theme_color":"#0c5a72",
+"icons":[{"src":"ikona-192.png","sizes":"192x192","type":"image/png"},{"src":"ikona-512.png","sizes":"512x512","type":"image/png"},{"src":"ikona-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
